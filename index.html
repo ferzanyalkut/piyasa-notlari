@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BIST 30 Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>BIST 30 Panel</h1>
+      <p class="sub">Gün sonu verisi · <span id="asof">yükleniyor…</span></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="banners"></div>
+    <p class="disclaimer">Bu panel yatırım tavsiyesi değildir. Veriler gün sonu verisidir ve gecikmelidir.</p>
+
+    <section aria-labelledby="h-table">
+      <h2 id="h-table">Hisseler</h2>
+      <p class="hint">Puanlar, aşağıdaki "Yöntem" bölümünde yazan kriterlere göre BIST 30 içinde yapılmış bir sıralamadır (0–100). Ayrıntı için bir satıra dokunun.</p>
+      <div class="controls">
+        <label>Sırala
+          <select id="sort">
+            <option value="long">Uzun vade puanı</option>
+            <option value="short">Kısa vade puanı</option>
+            <option value="real">1 yıllık reel getiri</option>
+            <option value="ticker">Hisse kodu</option>
+          </select>
+        </label>
+        <label>Sektör
+          <select id="sector"><option value="">Tümü</option></select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="stocks">
+          <thead>
+            <tr><th>Hisse</th><th class="hide-sm">Sektör</th><th class="num hide-xs">Son fiyat</th>
+              <th class="num">Uzun<span class="hide-xs"> vade</span></th><th class="num">Kısa<span class="hide-xs"> vade</span></th><th class="num">1Y reel<span class="hide-xs"> (TÜFE)</span></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <dialog id="card" aria-labelledby="card-title">
+      <div class="card-head">
+        <h2 id="card-title"></h2>
+        <button type="button" id="card-close" aria-label="Kapat">✕</button>
+      </div>
+      <div id="card-body"></div>
+    </dialog>
+
+    <section aria-labelledby="h-sb">
+      <h2 id="h-sb">Sonuç tablosu</h2>
+      <p class="hint">Her hafta sonu sıralamanın fotoğrafı arşivlenir. Burada, geçmiş haftalarda puanı en yüksek 5 hissenin (eşit ağırlıkla) sonraki haftalarda BIST 30 endeksine göre nasıl gittiği gösterilir. Kötü sonuçlar da dahildir; geriye dönük hesap yoktur.</p>
+      <div id="scoreboard"></div>
+    </section>
+
+    <section aria-labelledby="h-calc">
+      <h2 id="h-calc">Küçük yatırımcı hesabı</h2>
+      <p class="hint">Tutarı seçtiğiniz hisselere eşit bölerek kaç lot alınabileceğini ve komisyonu hesaplar. Hangi hisseyi seçeceğiniz sizin kararınızdır.</p>
+      <form id="calc" class="calc">
+        <label>Tutar (TL) <input id="amount" type="text" inputmode="decimal" value="5.000"></label>
+        <label>Komisyon (%) <input id="commission" type="text" inputmode="decimal" value="0,2"></label>
+        <fieldset><legend>Hisseler</legend><div id="calc-tickers" class="chips"></div></fieldset>
+      </form>
+      <div id="calc-out"></div>
+    </section>
+
+    <section aria-labelledby="h-method">
+      <h2 id="h-method">Yöntem</h2>
+      <div id="method"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Kaynaklar: <span id="sources"></span>. Son güncelleme: <span id="generated"></span>.</p>
+    <p>Bu panel yatırım tavsiyesi değildir. Veriler gün sonu verisidir ve gecikmelidir.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
